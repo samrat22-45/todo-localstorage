@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task List</title>
+  <meta name="description" content="A simple to-do list that saves your tasks in the browser using localStorage.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Today's tasks</h1>
+      <p id="count" class="count" aria-live="polite">0 tasks left</p>
+    </header>
+
+    <form id="form" class="add-form" autocomplete="off">
+      <label for="text" class="visually-hidden">New task</label>
+      <input id="text" type="text" placeholder="What needs doing?" maxlength="200" required>
+      <button type="submit" class="btn btn-primary">Add task</button>
+    </form>
+    <p id="error" class="error" role="alert" hidden>Type a task before adding it.</p>
+
+    <nav class="filters" aria-label="Filter tasks">
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" class="filter" data-filter="done" aria-pressed="false">Done</button>
+    </nav>
+
+    <ul id="list" class="task-list"></ul>
+    <p id="empty" class="empty" hidden></p>
+
+    <footer class="app-footer">
+      <button type="button" id="clear" class="btn btn-quiet">Clear completed</button>
+    </footer>
+  </main>
+</body>
+</html>
